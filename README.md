@@ -6,7 +6,11 @@ Author: **Sai Susmitha B**
 Original repository: <https://github.com/sushversesai-pixel/AI-Based-Network-Intrusion-Detection-System>
 
 - GitHub: <https://github.com/sushversesai-pixel/AI-Based-Network-Intrusion-Detection-System>
-- Public demo deployment: Render free Docker web service configured via `render.yaml` (public demo mode, port from Render `PORT`). Live URL will be added here once the free service is deployed. Local Docker demo verified in public demo mode on port 8000; see RELEASE_CHECKLIST.md.
+- Public demo (Render free Docker web service, public demo mode): <https://nids-sentinel-6l3x.onrender.com/>
+- Public demo visitor login: username `demo`, password `DemoVisitor!2026` (analyst role, read-only demo access).
+- Live capture, PCAP upload, and anonymous administrator setup are disabled in the public demo.
+- Render free tier: 0.1 CPU / 512 MB, cold starts after idle, ephemeral storage (data resets on redeploy/restart).
+- Local Docker demo verified in public demo mode on port 8000; see RELEASE_CHECKLIST.md.
 
 NIDS Sentinel is a local, explainable mini Security Operations Center for a Windows laptop. It combines a real network-flow detection pipeline (machine learning + anomaly detection + defensive rules), persistent alert and incident management, an analyst UI, reporting, and four operational modes: synthetic simulation, CSV dataset analysis, offline PCAP analysis, and authorized passive live capture.
 
@@ -300,7 +304,7 @@ See [docs/SECURITY.md](docs/SECURITY.md) and [docs/THREAT_MODEL.md](docs/THREAT_
 - Risk score and anomaly score are heuristics, not calibrated probabilities.
 - SQLite single-node storage, in-memory rate limiter/event bus, SSE with polling fallback — suitable for a local student demo, not multi-node scale.
 - Browser E2E (Playwright, 18 tests) and screenshots now exist; accessibility and multi-browser testing were not done (Chromium only).
-- Full CIC-IDS2017 Friday benchmark completed (703,245 rows; see `docs/benchmark/cicids2017_friday_metrics.json` and `docs/benchmark/charts/`): Random Forest accuracy 0.9982 / macro F1 0.9245 / binary F1 0.9969 / ROC-AUC 0.9999; Logistic Regression 0.9326 / 0.6171 / 0.8946 / 0.9903; Isolation Forest 0.8510 / 0.6953 / 0.8603. Benchmark models registered as INACTIVE so the synthetic demo model stays active. Live capture is verified via recorded user evidence (capture `CAP-15E4A1DEFE`). Docker build/up/health/down verified on port 8001.
+- Full CIC-IDS2017 Friday benchmark completed (703,245 rows; see `docs/benchmark/cicids2017_friday_metrics.json` and `docs/benchmark/charts/`): Random Forest accuracy 0.9982 / macro F1 0.9245 / binary F1 0.9969 / ROC-AUC 0.9999; Logistic Regression 0.9326 / 0.6171 / 0.8946 / 0.9903; Isolation Forest 0.8510 / 0.6953 / 0.8603. Benchmark models registered as INACTIVE so the synthetic demo model stays active. Live capture is verified via recorded user evidence (capture `CAP-15E4A1DEFE`). Docker build/up/health/down verified on port 8000.
 - `npm audit --omit=dev` reports 0 vulnerabilities after upgrading `react-router-dom` to 7.18.8. Full `npm audit` reports 6 dev-only advisories (vitest/vite/tinypool/esbuild, 3 moderate + 3 critical) that require a vitest 5 major upgrade; dev-only, no production exposure. `pip-audit` reports 1 advisory: `pillow 13.0.0` (CVE-2026-137940, no fix available); Pillow is used only by ReportLab PDFs with no untrusted image input. pytest upgraded 8.4.2 → 9.2.0 and setuptools 65.5.0 → 84.2.1.
 - Docker image build and run verified locally (public demo mode; port 8000); `docker compose config` validates. GitHub Actions CI passed on GitHub (run 51928126708).
 - The original Streamlit app remains legacy only.

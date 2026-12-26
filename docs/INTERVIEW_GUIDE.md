@@ -94,6 +94,6 @@ A: Every value comes from stored backend records; empty states are shown when th
 - React Router upgraded to 7.18.8; `npm audit --omit=dev` now 0 vulnerabilities (6 dev-only remain, vitest toolchain).
 - Full CIC-IDS2017 Friday benchmark: Random Forest accuracy 0.9982 / macro F1 0.9245 / binary F1 0.9969 on 703,245 rows; benchmark models registered inactive so the synthetic demo model stays active.
 - Live capture runtime evidence recorded (Npcap installed; capture `CAP-15E4A1DEFE`).
-- Docker build/up/health/down verified on port 8001; `start.ps1` smoke passed.
+- Docker build/up/health/down verified on port 8000; `start.ps1` smoke passed.
 - `pip-audit`: only pillow 13.0.0 CVE-2026-137940 (no fix); pytest 9.2.0, setuptools 84.2.1.
 - Tests: backend 78, frontend typecheck 0, lint 0, Vitest 16, build passed, Playwright 18/18, live E2E 46/46 + 6/6.

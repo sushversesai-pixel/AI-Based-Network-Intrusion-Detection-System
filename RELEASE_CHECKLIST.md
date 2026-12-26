@@ -31,8 +31,8 @@ All results below are from checks actually run in this workspace. Blocked or unv
 | Check | Status | Notes |
 |---|---|---|
 | Live packet capture runtime | **USER EVIDENCE RECORDED** | Npcap is installed on this machine. `data/nids_sentinel.db` holds `capture.started`/`capture.completed` for capture `CAP-15E4A1DEFE` on interface "Wi-Fi": 1,500 packets seen, 112 flows processed, benign 3 / suspicious 46 / malicious 63, 90 new + 11 updated alerts, 5.706 s, decision-after-finalization avg 3614.27 ms (p95 5550.05 ms). Automated preflight reports `available=true`. |
-| Docker image build and run | PASS | `docker compose config` OK; `docker compose build` OK; `docker compose up -d` → health 200 on `127.0.0.1:8001`; `docker compose down` clean |
-| GitHub Actions CI | NOT RUN on GitHub | Workflow YAML parses locally (jobs: backend, frontend). Nothing pushed. |
+| Docker image build and run | PASS | `docker compose config` OK; `docker compose build` OK; `docker compose up -d` → health 200 on `127.0.0.1:8000`; `docker compose down` clean |
+| GitHub Actions CI | PASS | Run 51971962535 success on deployment commit 39ded99; workflow YAML parses locally. |
 | Backend dependency audit (`pip-audit`) | FINDINGS (1, no fix) | Only `pillow 13.0.0` (CVE-2026-137940, no fix available). `pytest` upgraded 8.4.2 → 9.2.0 and `setuptools` 65.5.0 → 84.2.1 resolved the other advisories. Pillow is used only by ReportLab PDFs with no untrusted image input. |
 | Frontend dependency audit (`npm audit --omit=dev`) | PASS | 0 vulnerabilities after React Router upgrade |
 | Frontend dependency audit (`npm audit`, full) | FINDINGS (6, dev-only) | 3 moderate + 3 critical in vitest/vite/tinypool/esbuild. Requires a vitest 5 major upgrade; not done (dev-only, no production exposure). Documented. |
@@ -117,3 +117,23 @@ git commit -m "Portfolio release prep: Phase 1-6 complete
 ```
 
 The commit footer is added by the tool only when the user asks for a commit; add your own attribution if needed.
+
+## 10. Public deployment verification (Render free)
+
+| Check | Status | Evidence |
+|---|---|---|
+| Public app URL | PASS | https://nids-sentinel-6l3x.onrender.com/ (HTTP 200, built UI) |
+| Backend health `/api/v1/health` | PASS | status `ok`, version `1.0.0`, `setup_required=false`, model `active` |
+| Meta `/api/v1/meta` | PASS | `deployment_mode: public_demo`, `public_demo: true` |
+| Visitor login `demo` / `DemoVisitor!2026` | PASS | role `analyst`, `is_admin=false` |
+| Synthetic simulation (guided_demo, 100 records) | PASS | completed, 58 benign / 2 suspicious / 40 malicious, 20 alerts, accuracy 0.98 |
+| Live capture preflight | BLOCKED (by design) | HTTP 403 in public demo mode |
+| PCAP analyze | BLOCKED (by design) | HTTP 403 in public demo mode |
+| Anonymous admin setup `/auth/setup` | BLOCKED (by design) | HTTP 403; `setup_required=false` |
+| Visitor PATCH `/settings` | BLOCKED (by design) | HTTP 403 "Administrator role required" |
+| Visitor GET `/users` | BLOCKED (by design) | HTTP 403 |
+| Anonymous `/auth/me` | BLOCKED (by design) | HTTP 401 |
+| Paid resources | NONE | Render free Docker web service only (0.1 CPU / 512 MB) |
+| Render free-tier limits | DOCUMENTED | cold starts after idle; ephemeral storage |
+
+GitHub release v1.0.0 updated with the public demonstration URL; tag `v1.0.0` preserved.

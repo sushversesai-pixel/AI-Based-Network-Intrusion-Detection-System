@@ -261,8 +261,29 @@ These numbers describe two tiny samples and are not a benchmark or a real-world 
 ### H.5 Update (2026-12-26, Phases 1–6)
 
 1. **Live capture runtime** — Npcap is installed; recorded user evidence exists (capture `CAP-15E4A1DEFE`, Wi-Fi, 1,500 packets, 112 flows, 5.706 s). Automated preflight passes.
-2. **Docker** — build + up + health on 127.0.0.1:8001 + down verified.
+2. **Docker** — build + up + health on 127.0.0.1:8000 + down verified (port restored to 8000).
 3. **React Router upgrade** — completed (6.30.6 → 7.18.8); typecheck/lint/Vitest/build/Playwright pass.
 4. **GitHub Actions** — not executed (nothing pushed).
 5. **Commit/push** — not done; suggested message and commands are in `RELEASE_CHECKLIST.md`.
 6. **Full CIC-IDS2017 benchmark** — completed (703,245 rows; metrics + 5 charts in `docs/benchmark/`; two models registered inactive).
+
+---
+
+## Public deployment verification (2026-12-26)
+
+Public application URL: https://nids-sentinel-6l3x.onrender.com/
+
+- Health endpoint `/api/v1/health`: status `ok`, version `1.0.0`, `setup_required=false`, model `active`.
+- Meta endpoint reports `deployment_mode: public_demo`, `public_demo: true`.
+- Frontend built UI served from the same origin: HTTP 200.
+- Visitor login `demo` / `DemoVisitor!2026`: success, role `analyst`, `is_admin=false`.
+- Synthetic simulation run `SIM-C6FD5EAB4F` (guided_demo, 100 records): completed, 58 benign / 2 suspicious / 40 malicious, 20 alerts, accuracy 0.98, precision 0.9524, recall 1.0 — real ML predictions.
+- Live capture preflight: HTTP 403 in public demo mode.
+- PCAP analyze: HTTP 403 in public demo mode.
+- Anonymous administrator setup (`/api/v1/auth/setup`): HTTP 403; `setup_required=false`.
+- Visitor PATCH `/api/v1/settings`: HTTP 403 ("Administrator role required").
+- Visitor GET `/api/v1/users`: HTTP 403.
+- Anonymous `/api/v1/auth/me`: HTTP 401.
+- No private data or credentials exposed; `.env` is gitignored and only env-based secrets are used.
+
+Hosted on Render free Docker web service: 0.1 CPU / 512 MB, cold starts after idle, ephemeral storage. No paid resources enabled.

@@ -133,7 +133,7 @@ The script exits non-zero if any check fails.
 
 ## What was and was not verified on the delivery machine
 
-Verified (final portfolio pass, 2026-12-26, updated after Phases 1–6): backend pytest **78 passed** (pytest 9.2.0); frontend typecheck passed (0 errors); ESLint **0 errors, 0 warnings**; Vitest **16 passed**; production build passed (JS 1,047.04 kB, CSS 39.83 kB); live E2E full phase **46/46** and persistence **6/6**; Playwright **18/18 passed**; 16 screenshots captured with no browser errors; `start.ps1 -NoBrowser -BackendOnly` startup smoke passed (backend healthy on 8000, health 200); `docker compose config` valid; `docker compose build` + `up -d` + health 200 on 127.0.0.1:8001 + `down` passed; CI YAML parses locally.
+Verified (final portfolio pass, 2026-12-26, updated after Phases 1–6): backend pytest **78 passed** (pytest 9.2.0); frontend typecheck passed (0 errors); ESLint **0 errors, 0 warnings**; Vitest **16 passed**; production build passed (JS 1,047.04 kB, CSS 39.83 kB); live E2E full phase **46/46** and persistence **6/6**; Playwright **18/18 passed**; 16 screenshots captured with no browser errors; `start.ps1 -NoBrowser -BackendOnly` startup smoke passed (backend healthy on 8000, health 200); `docker compose config` valid; `docker compose build` + `up -d` + health 200 on 127.0.0.1:8000 + `down` passed; CI YAML parses locally.
 
 Additional Phase 3 verification: full CIC-IDS2017 Friday benchmark (703,245 rows) trained Logistic Regression + Random Forest + Isolation Forest; metrics and 5 charts in `docs/benchmark/`; models registered inactive; live-capture compatibility confirmed on 112 stored flows.
 

@@ -54,6 +54,6 @@
 - React Router upgraded 6.30.6 → 7.18.8; `npm audit --omit=dev` now 0 vulnerabilities.
 - Full CIC-IDS2017 Friday benchmark completed (703,245 rows); metrics and 5 charts in `docs/benchmark/`; two models registered inactive; synthetic demo model stays active.
 - Live capture runtime evidence recorded (capture `CAP-15E4A1DEFE`, Wi-Fi, 1,500 packets, 112 flows).
-- Docker build/up/health/down verified on port 8001; `start.ps1 -NoBrowser -BackendOnly` smoke passed.
+- Docker build/up/health/down verified on port 8000; `start.ps1 -NoBrowser -BackendOnly` smoke passed.
 - `pip-audit`: only pillow 13.0.0 CVE-2026-137940 (no fix); pytest 9.2.0, setuptools 84.2.1.
 - Playwright 18/18, backend 78, frontend typecheck/lint/Vitest/build all pass.

@@ -20,7 +20,7 @@ services:
       - key: NIDS_JWT_SECRET
         generateValue: true
       - key: NIDS_CORS_ORIGINS
-        value: https://nids-sentinel.onrender.com,http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173
+        value: https://nids-sentinel-6l3x.onrender.com,https://nids-sentinel.onrender.com,http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173
       - key: NIDS_DEMO_ADMIN_USERNAME
         sync: false
       - key: NIDS_DEMO_ADMIN_PASSWORD

@@ -10,7 +10,7 @@
 - SOC dashboard: alerts, incidents, network topology, model intelligence, reports.
 - Offline CIC-IDS2017 Friday benchmark (Logistic Regression, Random Forest, Isolation Forest).
 - Windows startup scripts (`start.ps1`, `setup.ps1`) and Docker Compose deployment.
-- Hugging Face Spaces public demonstration mode (synthetic only, capture disabled).
+- Public demonstration mode on Render free Docker web service (synthetic only, capture disabled).
 - GitHub Actions CI workflow (backend pytest, frontend typecheck/lint/test/build).
 
 ### Security
@@ -24,4 +24,5 @@
 - Playwright tests run on Chromium only.
 - Benchmark scope limited to CIC-IDS2017 Friday flows.
 - Public demo uses free CPU hardware and ephemeral storage.
-- Render free Docker web service configured via `render.yaml` (public demo mode); live URL pending deployment. The equivalent public-demo image was built and verified locally on port 8000.
+- Public demo live URL: https://nids-sentinel-6l3x.onrender.com/ (visitor login: `demo` / `DemoVisitor!2026`).
+- Render free tier: 0.1 CPU / 512 MB, cold starts after idle, ephemeral storage.

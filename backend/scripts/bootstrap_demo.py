@@ -18,6 +18,7 @@ if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
 from app.config import get_settings  # noqa: E402
+from app.database.base import utcnow  # noqa: E402
 from app.database.migrations import run_migrations  # noqa: E402
 from app.database.models import Dataset, ModelRecord, TrainingRun, User  # noqa: E402
 from app.database.session import SessionLocal, engine  # noqa: E402
@@ -49,7 +50,7 @@ def main() -> int:
                 from app.core.security import hash_password, validate_password_strength
                 errs = validate_password_strength(demo_pass)
                 if not errs:
-                    u = _User(username=demo_user, password_hash=hash_password(demo_pass), role="admin", is_active=True, created_at=utcnow())
+                    u = User(username=demo_user, password_hash=hash_password(demo_pass), role="admin", is_active=True, created_at=utcnow())
                     db.add(u)
                     db.commit()
                     print(f"[bootstrap] Seeded demo admin user '{demo_user}'")

@@ -24,4 +24,4 @@ RUN mkdir -p /app/data /app/models /app/reports
 EXPOSE 8000
 # Creates the database, demo dataset and demo model on first start (idempotent),
 # then serves the API and the built web UI on port 8000.
-CMD ["sh", "-c", "python backend/scripts/bootstrap_demo.py && cd backend && exec uvicorn app.main:app --host 0.0.0.0 --port ${NIDS_PORT:-8000}"]
+CMD ["sh", "-c", "python backend/scripts/bootstrap_demo.py && cd backend && exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-${NIDS_PORT:-8000}}"]

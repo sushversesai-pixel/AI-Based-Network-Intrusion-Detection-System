@@ -24,4 +24,4 @@
 - Playwright tests run on Chromium only.
 - Benchmark scope limited to CIC-IDS2017 Friday flows.
 - Public demo uses free CPU hardware and ephemeral storage.
-- Hugging Face Spaces Docker deployment requires a paid plan (PRO); the equivalent public-demo image was built and verified locally on port 8000.
+- Render free Docker web service configured via `render.yaml` (public demo mode); live URL pending deployment. The equivalent public-demo image was built and verified locally on port 8000.

@@ -15,13 +15,18 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     NIDS_PORT=8000 \
     NIDS_DATA_DIR=/app/data \
     NIDS_MODELS_DIR=/app/models \
-    NIDS_REPORTS_DIR=/app/reports
+    NIDS_REPORTS_DIR=/app/reports \
+    OMP_NUM_THREADS=1 \
+    OPENBLAS_NUM_THREADS=1 \
+    MKL_NUM_THREADS=1 \
+    NUMEXPR_NUM_THREADS=1
 COPY backend/requirements.txt ./backend/requirements.txt
 RUN pip install --no-cache-dir -r backend/requirements.txt
 COPY backend/ ./backend/
 COPY --from=frontend-build /app/frontend/dist ./frontend/dist
-RUN mkdir -p /app/data /app/models /app/reports
+RUN mkdir -p /app/data /app/models /app/reports \
+    && python backend/scripts/bootstrap_demo.py
 EXPOSE 8000
-# Creates the database, demo dataset and demo model on first start (idempotent),
-# then serves the API and the built web UI on port 8000.
+# Serves the API and the built web UI on $PORT (Render) or $NIDS_PORT (local Docker, default 8000).
+# The demo database and synthetic model are pre-built above; bootstrap is idempotent.
 CMD ["sh", "-c", "python backend/scripts/bootstrap_demo.py && cd backend && exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-${NIDS_PORT:-8000}}"]

@@ -6,7 +6,7 @@ Author: **Sai Susmitha B**
 Original repository: <https://github.com/sushversesai-pixel/AI-Based-Network-Intrusion-Detection-System>
 
 - GitHub: <https://github.com/sushversesai-pixel/AI-Based-Network-Intrusion-Detection-System>
-- Live demo (Hugging Face Spaces): not deployed — Docker Spaces require a paid Hugging Face plan (PRO). Local Docker demo verified in public demo mode on port 8000; see RELEASE_CHECKLIST.md.
+- Public demo deployment: Render free Docker web service configured via `render.yaml` (public demo mode, port from Render `PORT`). Live URL will be added here once the free service is deployed. Local Docker demo verified in public demo mode on port 8000; see RELEASE_CHECKLIST.md.
 
 NIDS Sentinel is a local, explainable mini Security Operations Center for a Windows laptop. It combines a real network-flow detection pipeline (machine learning + anomaly detection + defensive rules), persistent alert and incident management, an analyst UI, reporting, and four operational modes: synthetic simulation, CSV dataset analysis, offline PCAP analysis, and authorized passive live capture.
 

@@ -41,19 +41,34 @@ def main() -> int:
         ensure_default_rules(db)
         db.commit()
 
-        # Public demo: seed a restricted demo administrator from env vars (if provided).
+        # Public demo: seed a restricted demo administrator and a read-only visitor account.
         import os
-        demo_user = os.environ.get("NIDS_DEMO_ADMIN_USERNAME", "").strip()
-        demo_pass = os.environ.get("NIDS_DEMO_ADMIN_PASSWORD", "").strip()
-        if demo_user and demo_pass:
-            if db.query(User).filter(User.username == demo_user).first() is None:
-                from app.core.security import hash_password, validate_password_strength
-                errs = validate_password_strength(demo_pass)
-                if not errs:
-                    u = User(username=demo_user, password_hash=hash_password(demo_pass), role="admin", is_active=True, created_at=utcnow())
-                    db.add(u)
-                    db.commit()
-                    print(f"[bootstrap] Seeded demo admin user '{demo_user}'")
+        def _seed(username: str, password: str, role: str, label: str) -> None:
+            if not username or not password:
+                return
+            if db.query(User).filter(User.username == username).first() is not None:
+                return
+            from app.core.security import hash_password, validate_password_strength
+            errs = validate_password_strength(password)
+            if errs:
+                print(f"[bootstrap] Skipped {label} account '{username}': {errs}", file=sys.stderr)
+                return
+            u = User(username=username, password_hash=hash_password(password), role=role, is_active=True, created_at=utcnow())
+            db.add(u)
+            db.commit()
+            print(f"[bootstrap] Seeded {label} user '{username}' (role={role})")
+
+        _seed(
+            os.environ.get("NIDS_DEMO_ADMIN_USERNAME", "").strip(),
+            os.environ.get("NIDS_DEMO_ADMIN_PASSWORD", "").strip(),
+            "admin",
+            "demo admin",
+        )
+        # Public demo visitor account (restricted analyst role) so recruiters can explore without admin rights.
+        visitor_user = os.environ.get("NIDS_DEMO_VISITOR_USERNAME", "demo").strip() or "demo"
+        visitor_pass = os.environ.get("NIDS_DEMO_VISITOR_PASSWORD", "DemoVisitor!2026").strip() or "DemoVisitor!2026"
+        if str(get_settings().deployment_mode).strip().lower() in ("public_demo", "public", "demo"):
+            _seed(visitor_user, visitor_pass, "analyst", "demo visitor")
 
         active = active_model_summary(db)
         if active.get("available"):

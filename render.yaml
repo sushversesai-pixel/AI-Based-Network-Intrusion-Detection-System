@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: nids-sentinel
+    runtime: docker
+    plan: free
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: NIDS_DEPLOYMENT_MODE
+        value: public_demo
+      - key: NIDS_ENVIRONMENT
+        value: production
+      - key: NIDS_HOST
+        value: "0.0.0.0"
+      - key: NIDS_PORT
+        value: "8000"
+      - key: NIDS_JWT_SECRET
+        generateValue: true
+      - key: NIDS_CORS_ORIGINS
+        value: https://nids-sentinel.onrender.com,http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173
+      - key: NIDS_DEMO_ADMIN_USERNAME
+        sync: false
+      - key: NIDS_DEMO_ADMIN_PASSWORD
+        sync: false
+      - key: NIDS_DEMO_VISITOR_USERNAME
+        value: demo
+      - key: NIDS_DEMO_VISITOR_PASSWORD
+        value: DemoVisitor!2026
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: MKL_NUM_THREADS
+        value: "1"
+      - key: NUMEXPR_NUM_THREADS
+        value: "1"

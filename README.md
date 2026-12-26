@@ -5,6 +5,9 @@
 Author: **Sai Susmitha B**
 Original repository: <https://github.com/sushversesai-pixel/AI-Based-Network-Intrusion-Detection-System>
 
+- GitHub: <https://github.com/sushversesai-pixel/AI-Based-Network-Intrusion-Detection-System>
+- Live demo (Hugging Face Spaces): (to be added after deployment)
+
 NIDS Sentinel is a local, explainable mini Security Operations Center for a Windows laptop. It combines a real network-flow detection pipeline (machine learning + anomaly detection + defensive rules), persistent alert and incident management, an analyst UI, reporting, and four operational modes: synthetic simulation, CSV dataset analysis, offline PCAP analysis, and authorized passive live capture.
 
 > It is an **intrusion detection and analyst-assisted response** platform. It does not block IPs, change firewall rules, or generate malicious traffic. Synthetic training metrics do not prove real-world performance.

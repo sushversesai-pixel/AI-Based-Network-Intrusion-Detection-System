@@ -1,5 +1,56 @@
+# Python
 __pycache__/
-*.pyc
-.env
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
 venv/
+env/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+node_modules/
+
+# Generated runtime data (databases, uploads, samples, logs)
+data/*
+!data/.gitkeep
+*.db
+*.db-shm
+*.db-wal
+*.sqlite3
+
+# Model artifacts (large generated binaries)
+models/*
+!models/.gitkeep
+
+# Generated reports
+reports/*
+!reports/.gitkeep
+
+# Datasets and captures (keep large or sensitive files out of Git)
 *.csv
+!frontend/e2e/fixtures/*.csv
+*.pcap
+*.pcapng
+*.cap
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+
+# Playwright artifacts
+frontend/test-results/
+frontend/playwright-report/
+frontend/blob-report/
+frontend/playwright/.cache/
+
+# Local tooling state
+.freebuff/
